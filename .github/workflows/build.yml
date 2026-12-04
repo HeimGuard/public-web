@@ -2,8 +2,8 @@ name: Build
 
 on:
   push:
-    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   build:
@@ -19,4 +19,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: dist
-          path: dist
+          path: dist/
+          retention-days: 30
