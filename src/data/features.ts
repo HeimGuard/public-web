@@ -4,8 +4,6 @@ import notifications from '../assets/screenshots/notifications.png';
 import networks from '../assets/screenshots/networks.png';
 import ping from '../assets/screenshots/ping.png';
 import dashboard from '../assets/screenshots/dashboard.png';
-import enrolment from '../assets/screenshots/enrolment.png';
-import devicePorts from '../assets/screenshots/device-ports.png';
 import { docs } from './site';
 
 export type FeatureIcon =
@@ -166,5 +164,3 @@ export const features: Feature[] = [
     doc: docs('docs/dashboard.md'),
   },
 ];
-
-export const extraShots = { enrolment, devicePorts };
