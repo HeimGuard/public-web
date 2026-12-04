@@ -1,0 +1,91 @@
+---
+import { Copy } from '@lucide/astro';
+
+interface Props {
+  title?: string;
+  code: string;
+  /** Text to copy when it differs from the code shown. */
+  copy?: string;
+}
+
+const { title, code, copy = code } = Astro.props;
+---
+
+<div class="term">
+  <div class="bar">
+    <span class="title">{title}</span>
+    <button class="copy" type="button" data-copy={copy}>
+      <Copy size={14} stroke-width={1.75} aria-hidden="true" />
+      <span>Kopírovat</span>
+    </button>
+  </div>
+  <pre><code>{code}</code></pre>
+</div>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-copy]')) {
+    button.addEventListener('click', async () => {
+      const label = button.querySelector('span');
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        if (label) label.textContent = 'Zkopírováno';
+      } catch {
+        if (label) label.textContent = 'Nelze kopírovat';
+      }
+      setTimeout(() => label && (label.textContent = 'Kopírovat'), 2000);
+    });
+  }
+</script>
+
+<style>
+  /* Terminal surfaces stay dark in both themes (term-bg). */
+  .term {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--term-bg);
+    color: var(--term-fg);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    height: 40px;
+    padding: 0 var(--space-2) 0 var(--space-4);
+    border-bottom: 1px solid color-mix(in srgb, var(--term-fg) 12%, var(--term-bg));
+  }
+
+  .title {
+    font: 400 12px/16px var(--font-mono);
+    color: var(--term-dim);
+  }
+
+  .copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: var(--size-control-sm);
+    padding: 0 var(--space-2);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--term-dim);
+    font: 500 12px/16px var(--font-sans);
+    cursor: pointer;
+    transition: background-color 0.12s ease-out;
+  }
+
+  .copy:hover {
+    background: color-mix(in srgb, var(--term-fg) 12%, var(--term-bg));
+    color: var(--term-fg);
+  }
+
+  pre {
+    margin: 0;
+    padding: var(--space-4);
+    overflow-x: auto;
+    font: 400 13px/18px var(--font-mono);
+  }
+</style>

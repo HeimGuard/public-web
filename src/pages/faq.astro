@@ -1,0 +1,201 @@
+---
+import { ChevronRight } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import { faq } from '../data/faq';
+import { links } from '../data/site';
+
+const slug = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.flatMap((g) =>
+    g.items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a.replace(/<[^>]+>/g, '') },
+    })),
+  ),
+};
+---
+
+<Base title="Časté otázky" description="Odpovědi na časté otázky o HeimGuard: server, agent, zabezpečení, zálohy, aktualizace a integrace.">
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <section class="intro">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h1 class="display-xl">Časté otázky</h1>
+        <p class="lead">
+          Nenašli jste odpověď? Podívejte se do <a href="/navody">návodů</a> nebo se zeptejte v{' '}
+          <a href={links.issues} rel="noopener">Issues na GitHubu</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container layout">
+    <nav class="side" aria-label="Okruhy otázek">
+      {faq.map((g) => <a href={`#${slug(g.title)}`}>{g.title}</a>)}
+    </nav>
+    <div class="groups">
+      {
+        faq.map((g) => (
+          <section class="group" id={slug(g.title)} aria-labelledby={`${slug(g.title)}-h`}>
+            <h2 id={`${slug(g.title)}-h`} class="h2">
+              {g.title}
+            </h2>
+            <div class="list">
+              {g.items.map((item) => (
+                <details>
+                  <summary>
+                    <ChevronRight class="chev" size={18} stroke-width={1.75} aria-hidden="true" />
+                    <span>{item.q}</span>
+                  </summary>
+                  <div class="answer" set:html={item.a} />
+                </details>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Opening a question from the address (#...) or a search hit keeps it readable.
+  const open = () => {
+    const target = location.hash && document.querySelector(location.hash);
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  };
+  open();
+  window.addEventListener('hashchange', open);
+</script>
+
+<style>
+  .intro {
+    padding-block: var(--space-7) var(--space-5);
+  }
+
+  .intro a {
+    color: var(--ink);
+    text-underline-offset: 3px;
+  }
+
+  .layout {
+    display: grid;
+    gap: var(--space-6);
+    padding-bottom: var(--space-8);
+  }
+
+  .side {
+    display: none;
+  }
+
+  @media (min-width: 960px) {
+    .layout {
+      grid-template-columns: 200px 1fr;
+      gap: var(--space-7);
+    }
+
+    .side {
+      position: sticky;
+      top: 96px;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+  }
+
+  .side a {
+    display: flex;
+    align-items: center;
+    height: var(--size-control-md);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-md);
+    color: var(--ink-muted);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.12s ease-out;
+  }
+
+  .side a:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+
+  .groups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+    max-width: 800px;
+  }
+
+  .h2 {
+    margin-bottom: var(--space-4);
+    font: 600 22px/28px var(--font-sans);
+  }
+
+  .list {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  details + details {
+    border-top: 1px solid var(--line);
+  }
+
+  summary {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 0.12s ease-out;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover {
+    background: var(--surface-hover);
+  }
+
+  .chev {
+    flex: none;
+    margin-top: 3px;
+    color: var(--ink-muted);
+  }
+
+  details[open] .chev {
+    transform: rotate(90deg);
+  }
+
+  .answer {
+    padding: 0 var(--space-4) var(--space-4) calc(var(--space-4) + 18px + var(--space-3));
+    color: var(--ink-muted);
+    font-size: 15px;
+    line-height: 24px;
+    max-width: 68ch;
+  }
+
+  .answer :global(a) {
+    color: var(--ink);
+    text-underline-offset: 3px;
+  }
+</style>

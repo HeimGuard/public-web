@@ -1,0 +1,25 @@
+---
+import { Activity, Bell, FileTerminal, LayoutDashboard, Network, Power, RefreshCw, Router, ShieldCheck } from '@lucide/astro';
+import type { FeatureIcon } from '../data/features';
+
+interface Props {
+  name: FeatureIcon;
+  size?: number;
+}
+
+const { name, size = 20 } = Astro.props;
+const icons = {
+  activity: Activity,
+  refresh: RefreshCw,
+  power: Power,
+  bell: Bell,
+  network: Network,
+  shield: ShieldCheck,
+  script: FileTerminal,
+  router: Router,
+  dashboard: LayoutDashboard,
+};
+const Icon = icons[name];
+---
+
+<Icon size={size} stroke-width={1.75} aria-hidden="true" />

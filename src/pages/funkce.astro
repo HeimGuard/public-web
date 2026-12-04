@@ -1,0 +1,169 @@
+---
+import { ArrowRight, Check, ExternalLink } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import Screenshot from '../components/Screenshot.astro';
+import FeatureIcon from '../components/FeatureIcon.astro';
+import { features } from '../data/features';
+---
+
+<Base
+  title="Funkce"
+  description="Monitoring, aktualizace, příkazy na dálku, upozornění, síťová mapa, bezpečnostní skener, nápravné skripty a zařízení bez agenta."
+>
+  <section class="intro">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Funkce</span>
+        <h1 class="display-xl">Co HeimGuard umí</h1>
+        <p class="lead">
+          Přehled všech částí portálu. Podrobnosti a technické detaily jsou v dokumentaci v repozitáři, na kterou vede odkaz u
+          každé části.
+        </p>
+      </div>
+      <nav class="toc" aria-label="Obsah stránky">
+        {
+          features.map((f) => (
+            <a href={`#${f.id}`}>
+              <FeatureIcon name={f.icon} size={16} />
+              {f.title}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+
+  {
+    features.map((f, i) => (
+      <section id={f.id} class:list={['section', { alt: i % 2 === 0 }]} aria-labelledby={`${f.id}-h`}>
+        <div class:list={['container', 'row', { 'has-shot': f.shot }]}>
+          <div class="text">
+            <span class="ic">
+              <FeatureIcon name={f.icon} />
+            </span>
+            <h2 id={`${f.id}-h`} class="display-md">
+              {f.title}
+            </h2>
+            <p class="lead">{f.short}</p>
+            <ul class="details">
+              {f.details.map((d) => (
+                <li>
+                  <Check size={16} stroke-width={1.75} aria-hidden="true" />
+                  <span>{d}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="links">
+              {f.guide && (
+                <a class="btn" href={f.guide}>
+                  Návod
+                  <ArrowRight size={16} stroke-width={1.75} aria-hidden="true" />
+                </a>
+              )}
+              <a class="btn ghost" href={f.doc} rel="noopener">
+                Dokumentace (anglicky)
+                <ExternalLink size={16} stroke-width={1.75} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+          {f.shot && <Screenshot src={f.shot.src} alt={f.shot.alt} sizes="(min-width: 1100px) 640px, 100vw" />}
+        </div>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .intro {
+    padding-block: var(--space-7) var(--space-6);
+  }
+
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .toc a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: var(--size-control-md);
+    padding: 0 var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.12s ease-out;
+  }
+
+  .toc a:hover {
+    background: var(--surface-hover);
+  }
+
+  .row {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  @media (min-width: 1000px) {
+    .row.has-shot {
+      grid-template-columns: 5fr 6fr;
+      gap: var(--space-7);
+    }
+
+    .row:not(.has-shot) .text {
+      max-width: 720px;
+    }
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .ic {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+    border: 1px solid var(--line);
+  }
+
+  .details {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .details li {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .details :global(svg) {
+    flex: none;
+    margin-top: 3px;
+    color: var(--ink-muted);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+</style>

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Stránka nenalezena">
+  <section class="nf">
+    <div class="container">
+      <span class="eyebrow">404</span>
+      <h1 class="display-lg">Tato stránka neexistuje</h1>
+      <p class="lead">Adresa je možná zastaralá nebo obsahuje překlep. Pokračujte na úvod nebo do návodů.</p>
+      <div class="actions">
+        <a class="btn primary lg" href="/">Přejít na úvod</a>
+        <a class="btn lg" href="/navody">Otevřít návody</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    padding-block: var(--space-8);
+  }
+
+  .nf .container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+</style>

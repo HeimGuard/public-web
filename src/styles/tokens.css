@@ -1,0 +1,131 @@
+/* HeimGuard — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --bg: #0D1411;
+  --surface: #141D19;
+  --surface-raised: #1C2823;
+  --surface-hover: #25342D;
+  --line: #2B3A33;
+  --line-strong: #73887D;
+  --ink: #E6EEE8;
+  --ink-muted: #9CADA2;
+  --brand: #49C22D;
+  --on-brand: #08150A;
+  --brand-ink: #5ED743;
+  --brand-subtle: #173320;
+  --ok: var(--brand-ink);
+  --ok-subtle: var(--brand-subtle);
+  --warn: #F2C94C;
+  --warn-subtle: #3A3114;
+  --high: #FF9342;
+  --high-subtle: #3D2614;
+  --critical: #FF7468;
+  --critical-subtle: #40201D;
+  --info: #67BCEB;
+  --info-subtle: #14303F;
+  --offline: #6F8076;
+  --focus: #67BCEB;
+  --overlay: rgba(5,9,7,0.64);
+  --sev-critical: var(--critical);
+  --sev-high: var(--high);
+  --sev-medium: var(--warn);
+  --sev-low: var(--info);
+  --sev-none: var(--offline);
+  --term-bg: #080D0B;
+  --term-fg: #D5E0D8;
+  --term-dim: #8C9C92;
+  --term-ok: #5ED743;
+  --term-warn: #F2C94C;
+  --term-err: #FF7468;
+  --term-info: #67BCEB;
+  --chart-1: var(--brand-ink);
+  --chart-2: var(--info);
+  --chart-3: var(--warn);
+  --chart-grid: var(--line);
+  --chart-axis: var(--ink-muted);
+  --shadow-popover: 0 8px 24px rgba(0,0,0,0.5);
+  --shadow-dialog: 0 16px 48px rgba(0,0,0,0.6);
+}
+[data-theme="light"] {
+  --bg: #F2F5F3;
+  --surface: #FFFFFF;
+  --surface-raised: #E9EFEB;
+  --surface-hover: #DCE5DF;
+  --line: #CBD6CF;
+  --line-strong: #66796E;
+  --ink: #0E1A14;
+  --ink-muted: #4B5B51;
+  --brand: #49C22D;
+  --on-brand: #08150A;
+  --brand-ink: #1E7A0C;
+  --brand-subtle: #DDF3D6;
+  --ok: var(--brand-ink);
+  --ok-subtle: var(--brand-subtle);
+  --warn: #7A5800;
+  --warn-subtle: #FBF0CC;
+  --high: #A64300;
+  --high-subtle: #FDE6D3;
+  --critical: #B42318;
+  --critical-subtle: #FBDDD9;
+  --info: #0B5FA5;
+  --info-subtle: #D8EAF8;
+  --offline: #66796E;
+  --focus: #0B5FA5;
+  --overlay: rgba(14,26,20,0.40);
+  --sev-critical: var(--critical);
+  --sev-high: var(--high);
+  --sev-medium: var(--warn);
+  --sev-low: var(--info);
+  --sev-none: var(--offline);
+  --term-bg: #080D0B;
+  --term-fg: #D5E0D8;
+  --term-dim: #8C9C92;
+  --term-ok: #5ED743;
+  --term-warn: #F2C94C;
+  --term-err: #FF7468;
+  --term-info: #67BCEB;
+  --chart-1: var(--brand-ink);
+  --chart-2: var(--info);
+  --chart-3: var(--warn);
+  --chart-grid: var(--line);
+  --chart-axis: var(--ink-muted);
+  --shadow-popover: 0 8px 24px rgba(14,26,20,0.14);
+  --shadow-dialog: 0 16px 48px rgba(14,26,20,0.2);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 96px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+  --size-control-sm: 28px;
+  --size-control-md: 32px;
+  --size-control-lg: 44px;
+  --size-row: 36px;
+  --size-sidebar: 232px;
+  --size-tray: 340px;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-display: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
+}
+.display-xl { font-family: var(--font-display); font-size: 64px; line-height: 64px; font-weight: 600; letter-spacing: -0.01em; }
+.display-lg { font-family: var(--font-display); font-size: 48px; line-height: 52px; font-weight: 600; letter-spacing: -0.01em; }
+.display-md { font-family: var(--font-display); font-size: 36px; line-height: 42px; font-weight: 600; }
+.h1 { font-family: var(--font-sans); font-size: 28px; line-height: 34px; font-weight: 600; }
+.h2 { font-family: var(--font-sans); font-size: 22px; line-height: 28px; font-weight: 600; }
+.h3 { font-family: var(--font-sans); font-size: 18px; line-height: 24px; font-weight: 600; }
+.h4 { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 600; }
+.body-lg { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.small { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.04em; }
+.metric { font-family: var(--font-mono); font-size: 32px; line-height: 36px; font-weight: 500; }
+.data { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 400; }
+.data-sm { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 400; }
+.terminal { font-family: var(--font-mono); font-size: 13px; line-height: 18px; font-weight: 400; }

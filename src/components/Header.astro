@@ -1,0 +1,215 @@
+---
+import { GitBranch, Menu, Moon, Sun, X } from '@lucide/astro';
+import Logo from './Logo.astro';
+import { links, nav } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="header">
+  <div class="container bar">
+    <a class="home" href="/" aria-label="HeimGuard, úvodní stránka">
+      <Logo />
+    </a>
+
+    <nav class="links" aria-label="Hlavní navigace">
+      {
+        nav.map((item) => (
+          <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="tools">
+      <button class="btn ghost icon theme" type="button" data-theme-toggle aria-label="Přepnout světlý a tmavý vzhled">
+        <Sun class="sun" size={18} stroke-width={1.75} aria-hidden="true" />
+        <Moon class="moon" size={18} stroke-width={1.75} aria-hidden="true" />
+      </button>
+      <a class="btn ghost gh" href={links.repo} rel="noopener">
+        <GitBranch size={16} stroke-width={1.75} aria-hidden="true" />
+        GitHub
+      </a>
+      <a class="btn primary cta" href="/navody/instalace-serveru">Nainstalovat</a>
+
+      <details class="mobile">
+        <summary class="btn ghost icon" aria-label="Menu">
+          <Menu class="open" size={20} stroke-width={1.75} aria-hidden="true" />
+          <X class="close" size={20} stroke-width={1.75} aria-hidden="true" />
+        </summary>
+        <nav class="sheet" aria-label="Mobilní navigace">
+          {
+            nav.map((item) => (
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+          <a href={links.repo} rel="noopener">GitHub</a>
+          <a class="btn primary" href="/navody/instalace-serveru">Nainstalovat</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+  });
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    height: 64px;
+  }
+
+  .home {
+    text-decoration: none;
+    flex: none;
+  }
+
+  .links {
+    display: none;
+    gap: var(--space-1);
+  }
+
+  .links a,
+  .sheet a:not(.btn) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: var(--size-control-md);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-md);
+    color: var(--ink-muted);
+    font-weight: 500;
+    font-size: 15px;
+    text-decoration: none;
+    transition: background-color 0.12s ease-out;
+  }
+
+  .links a:hover,
+  .sheet a:not(.btn):hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+
+  /* Active item of the navigation: one of the few places where the brand colour is allowed. */
+  .links a[aria-current='page'] {
+    color: var(--ink);
+    background: var(--brand-subtle);
+  }
+
+  .links a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: -16px;
+    height: 2px;
+    background: var(--brand);
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-left: auto;
+  }
+
+  .icon {
+    width: var(--size-control-md);
+    padding: 0;
+  }
+
+  .theme .moon {
+    display: none;
+  }
+
+  :global([data-theme='light']) .theme .sun {
+    display: none;
+  }
+
+  :global([data-theme='light']) .theme .moon {
+    display: block;
+  }
+
+  .gh,
+  .cta {
+    display: none;
+  }
+
+  .mobile summary {
+    list-style: none;
+  }
+
+  .mobile summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile .close,
+  .mobile[open] .open {
+    display: none;
+  }
+
+  .mobile[open] .close {
+    display: block;
+  }
+
+  .sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow-popover);
+  }
+
+  .sheet a[aria-current='page'] {
+    color: var(--ink);
+    background: var(--brand-subtle);
+  }
+
+  .sheet .btn {
+    margin-top: var(--space-2);
+    height: var(--size-control-lg);
+  }
+
+  @media (min-width: 820px) {
+    .links {
+      display: flex;
+    }
+
+    .gh,
+    .cta {
+      display: inline-flex;
+    }
+
+    .mobile {
+      display: none;
+    }
+  }
+</style>

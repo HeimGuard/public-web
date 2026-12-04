@@ -1,0 +1,49 @@
+---
+import mark from '../assets/logos/heimguard-mark.svg';
+import markInk from '../assets/logos/heimguard-mark-ink.svg';
+
+interface Props {
+  size?: number;
+}
+
+const { size = 28 } = Astro.props;
+// The mark is an <img> (it cannot take currentColor): the green one on dark grounds, the ink one on light ones.
+const width = Math.round((size * 295.5) / 264);
+---
+
+<span class="logo" style={`--logo-size:${size}px`}>
+  <img class="mark mark-dark" src={mark.src} width={width} height={size} alt="" />
+  <img class="mark mark-light" src={markInk.src} width={width} height={size} alt="" />
+  <span class="name">HeimGuard</span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .mark {
+    height: var(--logo-size);
+    width: auto;
+  }
+
+  .mark-light {
+    display: none;
+  }
+
+  :global([data-theme='light']) .mark-dark {
+    display: none;
+  }
+
+  :global([data-theme='light']) .mark-light {
+    display: block;
+  }
+
+  .name {
+    font: 600 22px/28px var(--font-display);
+    letter-spacing: -0.005em;
+    color: var(--ink);
+  }
+</style>
