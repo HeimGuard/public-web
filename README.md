@@ -17,6 +17,8 @@ npm run preview   # náhled sestaveného webu
 
 `SITE_URL` (například `https://heimguard.example`) při sestavení doplní kanonické odkazy a Open Graph.
 
+Hotový build `dist/` není v gitu. Stáhnete ho jako artefakt `dist` z GitHub Actions (workflow `Build`, záložka Actions u posledního běhu), nebo ho sestavíte lokálně: `npm ci && npm run build` (Node 22).
+
 Výsledek v `dist/` je čistě statický: nasadíte ho na libovolný statický hosting (nginx, GitHub Pages, Cloudflare Pages, …).
 
 ## Struktura
