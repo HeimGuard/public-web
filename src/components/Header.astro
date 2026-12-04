@@ -3,7 +3,8 @@ import { GitBranch, Menu, Moon, Sun, X } from '@lucide/astro';
 import Logo from './Logo.astro';
 import { links, nav } from '../data/site';
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.slice(baseUrl.length).replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
